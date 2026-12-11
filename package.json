@@ -4,10 +4,10 @@
   "description": "Open community web GIS platform to interact with map data from various sources, made in Goa for the world.",
   "main": "index.html",
   "scripts": {
-    "start": "npm run build:css && vite --port 4035 --host",
-    "dev": "npm run build:css && vite --port 4035 --host",
+    "start": "npm run build:css && npm run build:atlas-index && vite --port 4035 --host",
+    "dev": "npm run build:css && npm run build:atlas-index && vite --port 4035 --host",
     "stage": "git push origin HEAD:dev --force",
-    "build": "npm run build:css && vite build",
+    "build": "npm run build:css && npm run build:atlas-index && vite build",
     "preview": "vite preview --port 4035",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -21,7 +21,8 @@
     "perf:baseline": "node scripts/perf-harness.mjs --all --save-baseline",
     "preview:perf": "vite preview --port 4036",
     "build:css": "tailwindcss -i css/tailwind.src.css -o css/tailwind.css --minify",
-    "watch:css": "tailwindcss -i css/tailwind.src.css -o css/tailwind.css --watch"
+    "watch:css": "tailwindcss -i css/tailwind.src.css -o css/tailwind.css --watch",
+    "build:atlas-index": "node --no-warnings=MODULE_TYPELESS_PACKAGE_JSON scripts/build-atlas-index.mjs"
   },
   "keywords": [
     "goa",

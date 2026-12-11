@@ -1,5 +1,6 @@
 import { fetchConfigJson, fetchConfigResult } from './config-cache.js';
 import { withSystemLayerDefaults } from '../config/index.js';
+import { buildAtlasMetadata, extractBbox } from './atlas-metadata.js';
 
 // In-flight initialize() promise, keyed off the registry instance. Held in
 // a module-level WeakMap (not on the instance) because postMessage to iframes
@@ -82,31 +83,59 @@ export class LayerRegistry {
         // Create a Set for fast lookup of known atlas IDs
         this._knownAtlases = new Set(atlasEntries.map(e => e.atlasId));
 
-        // Cross-repo atlases (referenced by full URL, e.g. dfes-dmp) are the slow part of
-        // startup — a third-party host, outside our control. Local atlases stay eagerly
-        // loaded exactly as before (same-origin, cheap, and several UI surfaces —
-        // the atlas switcher dropdown, the cross-atlas layer search index, the
-        // streetview toggle — assume every LOCAL atlas is already registered). Only
-        // defer external entries, and only the ones not needed immediately: the one
-        // explicitly targeted via `?atlas=<id>`, or referenced by an id in `?layers=`,
-        // still loads eagerly so a direct link to it isn't broken.
-        const eagerExternalIds = new Set();
-        if (atlasParam) eagerExternalIds.add(atlasParam);
+        // Only the atlases this page actually needs are fetched in full. Every
+        // other atlas is represented by its entry in config/_atlas-index.json,
+        // loaded just below: that carries the complete metadata record (name,
+        // colour, bbox, outline, style defaults, markers), so the switcher,
+        // the location-based atlas pick and the cross-atlas layer search all
+        // see every atlas without 17 config fetches. Only an atlas's `layers`
+        // need the full file, and those load on demand through
+        // ensureAtlasLoaded()/ensureAllAtlasesLoaded(), which the search box,
+        // the atlas dropdown and the streetview toggle already call.
+        //
+        // Eager: the index atlas (it defines the app's own working layers —
+        // selection, directions, mask), the one named by `?atlas=<id>`, and
+        // any atlas whose id prefixes an entry in `?layers=`, so a direct link
+        // is never broken.
+        const eagerIds = new Set([this._indexAtlasId]);
+        if (atlasParam) eagerIds.add(atlasParam);
         if (layersParam) {
             layersParam.split(',').forEach(item => {
                 const prefix = item.trim().split('-')[0];
-                if (prefix) eagerExternalIds.add(prefix);
+                if (prefix) eagerIds.add(prefix);
             });
+        }
+
+        // Seed metadata for every atlas from the build-time manifest before
+        // deciding what to fetch. Entries are produced by the same
+        // buildAtlasMetadata() the registry uses for a loaded config, so a
+        // deferred atlas's metadata is complete, not a partial stand-in.
+        // A missing or unreadable manifest is not fatal: fall back to loading
+        // every atlas eagerly, exactly as before it existed.
+        let manifest = null;
+        try {
+            manifest = await fetchConfigJson('config/_atlas-index.json');
+        } catch {
+            manifest = null;
+        }
+        if (manifest && typeof manifest === 'object') {
+            for (const [id, meta] of Object.entries(manifest)) {
+                if (!this._atlasMetadata.has(id)) this._atlasMetadata.set(id, meta);
+            }
+        } else {
+            console.warn('[LayerRegistry] config/_atlas-index.json missing; loading every atlas eagerly');
         }
 
         // Fetch eager entries now; record deferred external entries for later
         // on-demand loading via ensureAtlasLoaded()/ensureAllAtlasesLoaded().
         const atlasPromises = atlasEntries.map(async (entry) => {
-            // Deferral is about third-party hosts, not about having a baseUrl:
-            // a collection's own sibling atlases are as cheap as local ones and
-            // several UI surfaces assume they're already registered.
+            // An atlas can be deferred when something already knows its
+            // metadata: the manifest covers the local ones, and an external
+            // entry was always deferrable because nothing reads its metadata
+            // before it loads (findBestAtlasForPoint skips isExternal).
             const isExternalEntry = !!entry.baseUrl && !entry.fallbackUrl;
-            if (isExternalEntry && !eagerExternalIds.has(entry.atlasId)) {
+            const haveMetadata = manifest ? this._atlasMetadata.has(entry.atlasId) : false;
+            if ((isExternalEntry || haveMetadata) && !eagerIds.has(entry.atlasId)) {
                 this._pendingAtlases.set(entry.atlasId, { url: entry.url, baseUrl: entry.baseUrl });
                 return { atlasId: entry.atlasId, deferred: true };
             }
@@ -204,44 +233,10 @@ export class LayerRegistry {
         if (atlasId === 'index' && Array.isArray(config.layers)) {
             config = { ...config, layers: config.layers.map(withSystemLayerDefaults) };
         }
-        // Store atlas metadata (color, name, etc.)
-        this._atlasMetadata.set(atlasId, {
-            // Resolved URL the config was loaded from (external URL for cross-repo
-            // atlases, local config/<id>.atlas.json otherwise). Lets other modules
-            // re-fetch the correct source instead of assuming a local file.
-            url: url || `config/${atlasId}.atlas.json`,
-            // True for cross-repo atlases referenced by full URL in index's
-            // `atlases` array. Used to exclude them from location-based
-            // ?atlas auto-detection (see SplashScreenManager).
-            isExternal: !!url && (url.startsWith('http://') || url.startsWith('https://')),
-            color: config.color || '#2563eb', // Default to blue if not specified
-            name: config.name || config.title || atlasId,
-            map: config.map || null,
-            areaOfInterest: config.areaOfInterest || '',
-            description: config.description || '',
-            // Credit for the atlas, and the attribution of any of its layers
-            // that does not set its own (see _resolveLayer)
-            attribution: config.attribution || '',
-            bbox: this._extractBbox(config),
-            geojson: config.geojson || null,
-            tags: config.tags || [],
-            icon: config.icon || null,
-            headerImage: config.headerImage || null,
-            // Atlas-level style/inspect defaults cascaded to every layer in this atlas
-            // (see _resolveLayer). `stylePresets` is a named-preset dictionary that layers
-            // may opt into via `stylePreset: "<name>"`.
-            style: config.style || null,
-            inspect: config.inspect || null,
-            stylePresets: config.stylePresets || null,
-            // Reusable values the atlas file declared, kept so style references
-            // (`"$name"`) added at runtime can still be resolved - see js/style-references.js.
-            constants: config.constants || null,
-            cadastralSearch: config.cadastralSearch || null,
-            // The atlas's own pins and routes (docs/API.md "Atlas-level markers
-            // and routes"), loaded by a live switch through js/atlas-pins.js.
-            markers: Array.isArray(config.markers) ? config.markers : null,
-            routes: Array.isArray(config.routes) ? config.routes : null
-        });
+        // Store atlas metadata (color, name, etc.). Built by the same
+        // function the build-time manifest uses, so a config loaded now and
+        // the manifest entry for it cannot disagree.
+        this._atlasMetadata.set(atlasId, buildAtlasMetadata(atlasId, config, { url }));
 
         if (config.layers && Array.isArray(config.layers)) {
             this._atlasLayers.set(atlasId, config.layers);
@@ -1094,59 +1089,7 @@ export class LayerRegistry {
      * @returns {array|null} Bounding box as [west, south, east, north] or null
      */
     _extractBbox(config) {
-        // 1. Check for top-level bbox [west, south, east, north]
-        if (config.bbox && Array.isArray(config.bbox) && config.bbox.length === 4) {
-            return config.bbox;
-        }
-
-        // 2. Check for map.bounds format: [[west, south], [east, north]]
-        if (config.map && config.map.bounds && Array.isArray(config.map.bounds)) {
-            const bounds = config.map.bounds;
-            if (bounds.length === 2 && Array.isArray(bounds[0]) && Array.isArray(bounds[1])) {
-                const [sw, ne] = bounds;
-                return [sw[0], sw[1], ne[0], ne[1]]; // Convert to [west, south, east, north]
-            }
-        }
-
-        // 3. Fall back to geojson format
-        if (config.geojson) {
-            return this._extractBboxFromGeojson(config.geojson);
-        }
-
-        return null;
-    }
-
-    /**
-     * Extract bounding box from GeoJSON
-     * @param {object} geojson - The GeoJSON object
-     * @returns {array|null} Bounding box as [west, south, east, north] or null
-     */
-    _extractBboxFromGeojson(geojson) {
-        if (!geojson || !geojson.features || geojson.features.length === 0) {
-            return null;
-        }
-
-        const feature = geojson.features[0];
-        if (!feature.geometry || !feature.geometry.coordinates) {
-            return null;
-        }
-
-        // For Polygon type, coordinates are [[[lon, lat], ...]]
-        const coords = feature.geometry.coordinates[0];
-        if (!coords || coords.length === 0) {
-            return null;
-        }
-
-        // Calculate bbox from coordinates
-        let west = Infinity, south = Infinity, east = -Infinity, north = -Infinity;
-        coords.forEach(([lon, lat]) => {
-            west = Math.min(west, lon);
-            south = Math.min(south, lat);
-            east = Math.max(east, lon);
-            north = Math.max(north, lat);
-        });
-
-        return [west, south, east, north];
+        return extractBbox(config);
     }
 
     /**
