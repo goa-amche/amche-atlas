@@ -253,7 +253,7 @@
             color: #6b7280;
         }
 
-        .data-card-toggle {
+        .data-card-toggle:not(.hidden) {
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -282,7 +282,7 @@
 
 
         /* Features section: drawing, the feature form and table (js/creator-features.js) */
-        .fs-draw { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .fs-draw:not(.hidden) { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
         .fs-draw-btn {
             display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
             font-size: 12px; font-weight: 600; color: #d1d5db; background: #1f2937;
@@ -291,7 +291,7 @@
         .fs-draw-btn:hover { color: #fff; border-color: #6b7280; }
         .fs-draw-btn.is-on { color: #111827; background: var(--c-amber); border-color: var(--c-amber); }
         .fs-hint { font-size: 11.5px; color: #9ca3af; line-height: 1.35; }
-        .fs-readonly { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: #9ca3af; }
+        .fs-readonly:not(.hidden) { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: #9ca3af; }
 
         .ff-card { margin-bottom: 12px; padding: 10px 12px; border: 1px solid var(--c-amber); border-radius: 0; background: var(--c-raised); }
         .ff-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
@@ -398,7 +398,7 @@
         .step-more-note { font-weight: 400; color: var(--c-ink-3); }
         .step-more-body { padding-top: 10px; }
         #data-preview-details > summary { margin: 0; }
-        .load-data-btn {
+        .load-data-btn:not(.hidden) {
             display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 12px;
             font-size: 12px; font-weight: 600; color: #fff; background: #2563eb; border: 0; border-radius: 0; cursor: pointer;
         }
@@ -408,7 +408,7 @@
         .is-viewing #source-settings, .is-viewing #popup-settings { display: none; }
 
         /* Supported formats: neutral cards told apart by icon, not colour */
-        .formats-help {
+        .formats-help:not(.hidden) {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
@@ -486,7 +486,7 @@
         }
 
         /* Layer header and tabs (an existing layer's identity, live actions and Overview / Edit tabs) */
-        .info-header-action {
+        .info-header-action:not(.hidden) {
             display: inline-flex;
             align-items: center;
             gap: 5px;
