@@ -14,18 +14,9 @@
  * list of atlases to browse.
  */
 import { headerImageCss } from '../header-image.js';
-import { el, icon, richText, row, imageThumb, eyeButton, setEyeState } from './find-rows.js';
+import { el, icon, button, richText, row, imageThumb, eyeButton, setEyeState } from './find-rows.js';
 import { AtlasOverview } from './atlas-overview.js';
 import { plainText, atlasMapCount } from './find-browse.js';
-
-function button(className, iconName, title) {
-    const node = el('button', className);
-    node.type = 'button';
-    node.title = title;
-    node.setAttribute('aria-label', title);
-    if (iconName) node.appendChild(icon(iconName));
-    return node;
-}
 
 export class ConsoleHead {
     /**

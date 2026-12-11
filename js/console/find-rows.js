@@ -25,6 +25,15 @@ export function icon(name) {
     return node;
 }
 
+export function button(className, iconName, title) {
+    const node = el('button', className);
+    node.type = 'button';
+    node.title = title;
+    node.setAttribute('aria-label', title);
+    if (iconName) node.appendChild(icon(iconName));
+    return node;
+}
+
 export function sectionLabel(text, ...extras) {
     return sectionHeader({ label: text, extras });
 }

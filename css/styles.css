@@ -713,7 +713,12 @@
 }
 
 .map-scale-control .maplibregl-measures .measure-tools {
+    display: none;
     gap: 2px;
+}
+
+.map-scale-control .maplibregl-measures .measure-tools.measure-tools--open {
+    display: flex;
 }
 
 .map-scale-control .maplibregl-measures button {
@@ -740,19 +745,9 @@
     color: var(--console-amber);
 }
 
-.map-scale-control .maplibregl-measures .measure-toggle-btn sl-icon {
-    font-size: 16px !important;
-    color: inherit !important;
-}
-
-.map-scale-control .maplibregl-measures .measure-tools button svg,
-.map-scale-control .maplibregl-measures .measure-tools button svg path {
-    fill: var(--console-ink-2) !important;
-}
-
-.map-scale-control .maplibregl-measures .measure-tools button.active svg,
-.map-scale-control .maplibregl-measures .measure-tools button.active svg path {
-    fill: var(--console-amber) !important;
+.map-scale-control .maplibregl-measures button sl-icon {
+    font-size: 16px;
+    color: inherit;
 }
 
 @media (max-width: 480px) {
@@ -894,6 +889,216 @@
 .map-scale-zoom {
     width: 28px;
     flex-shrink: 0;
+}
+
+/* Time control (js/time-control.js): its button sits in the top-right tool
+   rail (css/map-console.css) and is only shown while a time-based layer is
+   on; its panel wears the console panels' surface. */
+.time-control {
+    display: none;
+}
+
+.time-control .time-control-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.time-control-panel {
+    position: absolute;
+    top: 46px;
+    right: 10px;
+    z-index: 1000;
+    display: none;
+    width: 300px;
+    max-width: calc(100vw - 20px);
+    padding: 12px;
+    background: var(--console-surface);
+    border: 1px solid var(--console-line-strong);
+    box-shadow: var(--console-shadow);
+    color: var(--console-ink);
+    font-size: 13px;
+}
+
+.time-control-panel.time-control-panel--open {
+    display: block;
+}
+
+.time-control-title {
+    margin: 0 0 12px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--console-ink-3);
+}
+
+.time-control-field {
+    margin-bottom: 12px;
+}
+
+.time-control-range {
+    display: none;
+}
+
+.time-control-label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+    color: var(--console-ink-2);
+}
+
+.time-control-input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--console-line-strong);
+    background: var(--console-raised);
+    color: var(--console-ink);
+    font: inherit;
+    color-scheme: dark;
+}
+
+.time-control-slider {
+    width: 100%;
+    margin-bottom: 4px;
+    accent-color: var(--console-amber);
+}
+
+.time-control-slider-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--console-ink-2);
+}
+
+.time-control-info {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--console-ink-3);
+}
+
+.time-control-close {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--console-ink-2);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.time-control-close:hover {
+    background: var(--console-raised);
+    color: var(--console-ink);
+}
+
+/* Street view (js/streetview-control.js): the camera button in the scale row
+   opens a resizable panel over streetview.html, anchored above the button.
+   Its top, right and max size are set from JS as it is anchored; the width
+   and height are the user's, through the resize handle. */
+.streetview-panel {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    width: 480px;
+    height: 360px;
+    min-width: 280px;
+    min-height: 200px;
+    max-width: calc(100% - 16px);
+    max-height: calc(100% - 16px);
+    overflow: hidden;
+    resize: both;
+    background: var(--console-surface);
+    border: 1px solid var(--console-line-strong);
+    box-shadow: var(--console-shadow);
+}
+
+.streetview-panel.streetview-panel--open {
+    display: flex;
+}
+
+.streetview-panel.streetview-panel--no-image {
+    width: 300px;
+    height: 150px;
+}
+
+.streetview-panel-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 2px 2px 10px;
+    border-bottom: 1px solid var(--console-line);
+}
+
+.streetview-panel-title {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--console-ink-3);
+}
+
+.streetview-panel-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--console-ink-2);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.streetview-panel-close:hover {
+    background: var(--console-raised);
+    color: var(--console-ink);
+}
+
+.streetview-panel-frame {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    border: none;
+}
+
+/* The open photo's place and heading on the map: a dot with a cone as wide
+   as the photo's field of view (updateConeWidth draws the cone's path). */
+.sv-position-marker {
+    width: 100px;
+    height: 100px;
+    pointer-events: none;
+}
+
+.sv-position-marker svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.sv-position-marker .sv-cone-path {
+    fill: rgba(5, 203, 99, 0.35);
+    stroke: rgba(5, 203, 99, 0.7);
+    stroke-width: 1;
+}
+
+.sv-position-marker .sv-position-dot {
+    fill: #05cb63;
+    stroke: #ffffff;
+    stroke-width: 2;
 }
 
 /* --compass-btn is the button's size: --compass-size closed, double that
@@ -2784,11 +2989,6 @@ main {
     flex-direction: row;
 }
 
-.maplibregl-measures .measure-tools button svg {
-    width: 100%;
-    height: 100%;
-}
-
 .maplibregl-measures .measure-toggle-btn sl-icon {
     color: inherit;
 }
@@ -2806,12 +3006,6 @@ main {
 /* Separator lines between the expanded sub-tool buttons */
 .maplibregl-measures .measure-tools button {
     border-left: 1px solid #374151 !important;
-}
-
-/* The currently active draw mode highlights its icon in the brand yellow */
-.maplibregl-measures .measure-tools button.active svg,
-.maplibregl-measures .measure-tools button.active svg path {
-    fill: #f4cb00 !important;
 }
 
 /* Add new styles for layer group cards */
