@@ -12,7 +12,7 @@ const rootDir = path.resolve(__dirname, '../..');
 const NON_PAGE_DIRS = new Set([
   'node_modules', 'dist', 'coverage',
   'playwright-report', 'test-results',
-  'js', 'css', 'config', 'docs', 'assets', 'data', 'e2e', 'qgis', 'server',
+  'js', 'css', 'config', 'docs', 'assets', 'data', 'e2e', 'qgis', 'server', 'scripts',
   'memory',
 ]);
 

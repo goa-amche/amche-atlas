@@ -7,7 +7,7 @@ import path from 'path';
 const NON_PAGE_DIRS = new Set([
   'node_modules', 'dist', 'coverage',
   'playwright-report', 'test-results',
-  'js', 'css', 'config', 'docs', 'assets', 'data', 'e2e', 'qgis', 'server',
+  'js', 'css', 'config', 'docs', 'assets', 'data', 'e2e', 'qgis', 'server', 'scripts',
   'memory',
 ]);
 
@@ -124,6 +124,9 @@ export default defineConfig({
 
   test: {
     environment: 'node',
+    // Shims web storage when a recent Node's own `localStorage` global
+    // shadows jsdom's. See js/tests/setup.js.
+    setupFiles: ['./js/tests/setup.js'],
     include: ['**/js/tests/**/*.test.js', '**/tests/**/*.test.js'],
     exclude: ['**/node_modules/**', '**/dist/**', '**/coverage/**'],
     // The browser resolves these straight from a CDN, but the Node test runner
