@@ -31,9 +31,9 @@ function button(className, iconName, title) {
 }
 ```
 
-Note it exists **twice** — `js/map-control-bar.js:38` and
-`js/console/console-head.js:21` — as near-duplicates. If you need it a third
-time, export one and import it rather than copying it again.
+It is exported once from `js/console/find-rows.js`; `map-control-bar.js` and
+`console/console-head.js` import it. Import it rather than writing a third
+copy.
 
 ## Rules
 
@@ -50,22 +50,24 @@ time, export one and import it rather than copying it again.
    and already contains control styling; appending a near-duplicate selector is
    how it got that long.
 
-## Known stragglers (surveyed 2026-12-11 on dev)
+## Known stragglers (as of 2026-12-11, after the console migration)
 
-These have not been migrated to the console convention and are the actual
-consistency work:
+`time-control.js`, `map-measure-control.js` and `streetview-control.js` have
+been migrated: their inline styles are now `.time-control-*`,
+`.streetview-panel*` and friends in `css/styles.css`, and their hand-written
+SVGs are `<sl-icon>`s.
+
+What is left:
 
 | File | What is off |
 |---|---|
-| `js/time-control.js` | **17** jQuery `css: {...}` blocks — hardcoded sizes/colours in JS |
-| `js/streetview-control.js` | 5 `style.cssText` blocks + 1 raw `<svg>` |
-| `js/map-measure-control.js` | 3 raw `<svg>` icons; container class is `maplibregl-measures` |
-| `js/map-orientation-control.js` | 2 raw `<svg>` icons |
+| `js/map-orientation-control.js` | Still a raw `<svg>`. It is a compass whose parts rotate separately, so it is not a simple `<sl-icon>` swap — leave it unless you are rebuilding the rotation. |
+| the time control button | Renders 30x30 against the rail's 36. In scope for "controls should match their neighbours". |
 
-`map-measure-control.js`'s `maplibregl-measures` class is a misnomer inherited
-from upstream sample code. Note that renaming it is **not** purely cosmetic
-here: dev supports MapLibre as a selectable renderer, so grep for the string
-across `js/` and `css/` before touching it.
+`map-measure-control.js` keeps the container class `maplibregl-measures`. It
+is a misnomer inherited from upstream sample code, but the stylesheets key off
+it and this repo supports MapLibre as a selectable renderer — grep `js/` and
+`css/` before renaming anything.
 
 ## Separate documents: the iframe tools
 
