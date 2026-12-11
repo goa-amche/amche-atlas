@@ -22,6 +22,7 @@
  * Picking a language written in an Indic script reloads the map with MapLibre
  * GL JS, which shapes those scripts correctly (see js/renderer-switch.js).
  */
+import { fetchConfigJson } from './config-cache.js';
 import { findLanguageByCode } from './language-data.js';
 import { COUNTRIES } from './search/providers/country-provider.js';
 import { ensureRendererForLanguages } from './renderer-switch.js';
@@ -73,9 +74,11 @@ class LocaleManager {
                 try {
                     const url = window.amche?.LAYER_DEFAULTS;
                     if (!url) return;
-                    const res = await fetch(url);
-                    if (!res.ok) return;
-                    const json = await res.json();
+                    // Via the shared cache, not a bare fetch: layer-registry,
+                    // map-init and map-layer-controls ask for this same file
+                    // concurrently during startup, so an independent request
+                    // here is a second download of a file already in flight.
+                    const json = await fetchConfigJson(url);
                     if (json?.locale) this._defaults = json.locale;
                 } catch (error) {
                     console.warn('[LocaleManager] Failed to load locale defaults:', error);

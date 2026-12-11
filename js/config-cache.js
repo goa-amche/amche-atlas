@@ -14,6 +14,7 @@ import { resolveConstants } from './atlas-constants.js';
  *   js/map-init.js               twice: the fast path that builds the map
  *                                options, then the full loadConfiguration
  *   js/map-layer-controls.js     the defaults, for layer-type styling
+ *   js/locale-manager.js         the defaults, for the `locale` block
  *
  * Keyed by URL and holding the in-flight promise, so concurrent callers
  * share one round trip. Nothing is ever invalidated: these files can't
