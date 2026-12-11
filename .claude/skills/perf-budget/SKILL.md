@@ -1,6 +1,6 @@
 ---
 name: perf-budget
-description: Measure and gate amche-atlas page load performance. Use before and after any change touching index.html, vite.config.mjs, js/index.js, the CDN script tags, css/, or an overlay tool page (map-inspector/map-browser/map-export/map-information/map-creator) — and whenever asked to check if the app got faster or slower, or to record/compare a perf baseline.
+description: Measure and gate amche-atlas page load performance. Use before and after any change touching index.html, vite.config.mjs, js/index.js, the CDN script tags, css/, or an overlay tool page (map-export/map-creator/streetview) — and whenever asked to check if the app got faster or slower, or to record/compare a perf baseline.
 ---
 
 # Perf budget
@@ -76,28 +76,46 @@ agreement before moving the number.
   missing, and stamps the engine into the baseline. A mismatch prints a
   warning — re-record rather than trusting the deltas.
 
-## Baseline captured 2026-12-11 (dev branch, pre-optimisation, median of 3)
+## Baseline (dev, after phases 0-6, median of 5, cold cache)
 
 | Page | Requests | KB | CLS | app errors |
 |---|---|---|---|---|
-| index (pinned) | 427 (320–427) | 12365 | 0.124 | 0 |
-| map-export | 82 | 487 | 0.022 | 0 |
-| map-creator | 104 | 1434 | 0.012 | 0 |
-| privacy | 220 | 1281 | **1.037** | 0 |
+| index (pinned) | 94 | 7022 | 0.124 | 0 |
+| map-creator | 50 | 1073 | 0.012 | 0 |
+| map-export | 32 | 494 | 0.001 | 0 |
+| privacy | 10 | 458 | 0.037 | 0 |
 | streetview | 4 | 8 | 0 | 0 |
 | map-export-layout | 3 | 72 | 0 | 0 |
 
-Standing problems this is meant to drive down:
+Where it started, for context on what the budget is protecting:
+index 427 requests / 12,365 KB; privacy 220 / 1,281 KB with CLS **1.037**;
+map-export 82; map-creator 104.
 
-- Main entry chunk is **1,132 kB raw / 368 kB gzip**, a single eager chunk.
-- **~230 of index's requests are Shoelace** self-loading from jsdelivr.
-- Tailwind ships a **runtime CSS compiler**: `@tailwindcss/browser@4` on
-  `index.html` (280 kB) and the **v3** `cdn.tailwindcss.com` Play CDN on 8
-  other pages (398 kB each) — two Tailwind majors in one app.
-- `privacy.html` CLS is **1.04**, ten times the "good" threshold.
-- The GL renderer (Mapbox GL or MapLibre GL) is chosen at runtime from a CDN
-  URL via `?renderer=`, so it cannot be bundled. See `index.html`'s
-  `RENDERER_ASSETS` block.
+What was removed to get here, so a regression is recognisable:
+
+- **Runtime Tailwind compilers.** `@tailwindcss/browser@4` on index and the v3
+  `cdn.tailwindcss.com` Play CDN on eight other pages, 280-398 KB each,
+  compiling on every page load. Now one built stylesheet. The budget asserts
+  `groups.tailwindRuntime.n: 0` — if that trips, a page has gone back to a CDN
+  compiler.
+- **Shoelace's autoloader**, which fetched a chunk per component (~250 requests
+  on index). Now 20 explicit imports.
+- **jQuery, Turf and marked** as CDN globals (660 KB raw). Now bundled, with
+  Turf tree-shaken to the 16 functions in use.
+- **17 eager atlas configs** (521 KB). Now a 16 KB build-time manifest plus
+  on-demand loading; the budget asserts `groups.config.n <= 8`.
+
+Still on the CDN deliberately: the GL renderer, selected at runtime via
+`?renderer=` with an optional version pin, plus mapbox-gl-draw and
+search-js-web, which couple to the renderer global.
+
+## A note on index's stability
+
+index was bimodal earlier in this work (109 vs ~220 requests on the identical
+URL). It has not reproduced since the CDN dependencies were bundled, and an
+A/B with GeoIP live showed the pre-manifest build equally stable, so the cause
+is not established. Run index with `--runs 3` or more regardless; if a spread
+returns, that is a real finding, not noise to average away.
 
 ## When a change regresses the budget
 
