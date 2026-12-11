@@ -5,11 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create New Layer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/tailwind.css">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.1/cdn/themes/dark.css" />
     <link rel="stylesheet" href="css/route-card.css" />
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.1/cdn/shoelace-autoloader.js"></script>
+    <script type="module" src="js/shoelace/dark.js"></script><!-- Shoelace (dark theme), bundled -->
     <style>
         body {
             margin: 0;
@@ -254,7 +253,7 @@
             color: #6b7280;
         }
 
-        .data-card-toggle {
+        .data-card-toggle:not(.hidden) {
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -283,7 +282,7 @@
 
 
         /* Features section: drawing, the feature form and table (js/creator-features.js) */
-        .fs-draw { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .fs-draw:not(.hidden) { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
         .fs-draw-btn {
             display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
             font-size: 12px; font-weight: 600; color: #d1d5db; background: #1f2937;
@@ -292,7 +291,7 @@
         .fs-draw-btn:hover { color: #fff; border-color: #6b7280; }
         .fs-draw-btn.is-on { color: #111827; background: var(--c-amber); border-color: var(--c-amber); }
         .fs-hint { font-size: 11.5px; color: #9ca3af; line-height: 1.35; }
-        .fs-readonly { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: #9ca3af; }
+        .fs-readonly:not(.hidden) { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 12px; color: #9ca3af; }
 
         .ff-card { margin-bottom: 12px; padding: 10px 12px; border: 1px solid var(--c-amber); border-radius: 0; background: var(--c-raised); }
         .ff-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
@@ -399,7 +398,7 @@
         .step-more-note { font-weight: 400; color: var(--c-ink-3); }
         .step-more-body { padding-top: 10px; }
         #data-preview-details > summary { margin: 0; }
-        .load-data-btn {
+        .load-data-btn:not(.hidden) {
             display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px 12px;
             font-size: 12px; font-weight: 600; color: #fff; background: #2563eb; border: 0; border-radius: 0; cursor: pointer;
         }
@@ -409,7 +408,7 @@
         .is-viewing #source-settings, .is-viewing #popup-settings { display: none; }
 
         /* Supported formats: neutral cards told apart by icon, not colour */
-        .formats-help {
+        .formats-help:not(.hidden) {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
@@ -487,7 +486,7 @@
         }
 
         /* Layer header and tabs (an existing layer's identity, live actions and Overview / Edit tabs) */
-        .info-header-action {
+        .info-header-action:not(.hidden) {
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -1772,7 +1771,7 @@
                         <div id="georef-notice" class="hidden mb-3 p-4 rounded-lg"
                             style="background:rgba(234,179,8,0.08);border:1px solid rgba(234,179,8,0.4);">
                             <div class="flex items-start gap-3">
-                                <svg class="w-6 h-6 flex-shrink-0" style="color:#fbbf24;" fill="none" stroke="currentColor"
+                                <svg class="w-6 h-6 shrink-0" style="color:#fbbf24;" fill="none" stroke="currentColor"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">

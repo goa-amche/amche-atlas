@@ -7,7 +7,7 @@ import path from 'path';
 const NON_PAGE_DIRS = new Set([
   'node_modules', 'dist', 'coverage',
   'playwright-report', 'test-results',
-  'js', 'css', 'config', 'docs', 'assets', 'data', 'e2e', 'qgis', 'server',
+  'js', 'css', 'config', 'docs', 'assets', 'data', 'e2e', 'qgis', 'server', 'scripts',
   'memory',
 ]);
 
@@ -108,6 +108,16 @@ export default defineConfig({
         // Same deal for the root index.html's renderer-bridge script - it
         // must run as a classic global-scope script (see js/gl-compat.js).
         { src: 'js/gl-compat.js', dest: 'js' },
+        // <sl-icon> resolves names to SVGs at runtime rather than bundling
+        // them, so the icon set ships as files. Copied whole: icon names are
+        // passed around as variables, so a curated subset would risk a
+        // missing glyph for no page-load saving — only the icons a page
+        // actually renders are ever fetched. js/shoelace/components.js
+        // points setBasePath() here.
+        {
+          src: 'node_modules/@shoelace-style/shoelace/dist/assets/*',
+          dest: 'assets/shoelace/assets',
+        },
         // Root-level static files.
         { src: 'service-worker.js', dest: '.' },
         { src: 'manifest.json', dest: '.' },
@@ -124,6 +134,9 @@ export default defineConfig({
 
   test: {
     environment: 'node',
+    // Shims web storage when a recent Node's own `localStorage` global
+    // shadows jsdom's. See js/tests/setup.js.
+    setupFiles: ['./js/tests/setup.js'],
     include: ['**/js/tests/**/*.test.js', '**/tests/**/*.test.js'],
     exclude: ['**/node_modules/**', '**/dist/**', '**/coverage/**'],
     // The browser resolves these straight from a CDN, but the Node test runner

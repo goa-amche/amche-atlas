@@ -44,23 +44,8 @@
         window.amche.MAPBOXGL_ACCESS_TOKEN = 'pk.eyJ1Ijoib3NtaW5kaWEiLCJhIjoiY202czRpbWdpMDNyZjJwczJqZXdkMGR1eSJ9.eQQf--msfqtZIamJN-KKVQ';
     </script>
 
-    <!-- Tailwind CSS via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'transit-blue': '#1e40af',
-                        'transit-green': '#059669',
-                        'transit-orange': '#ea580c',
-                        'sim-dark': '#0f172a',
-                        'sim-darker': '#020617'
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Tailwind CSS (built by npm run build:css) -->
+    <link rel="stylesheet" href="../css/tailwind.css">
 
     <!-- Mapbox GL JS -->
     <link href='https://api.mapbox.com/mapbox-gl-js/v3.33.0-rc.1/mapbox-gl.css' rel='stylesheet' />
@@ -72,8 +57,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 
     <!-- Shoelace Components -->
-    <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.1/cdn/shoelace.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.1/cdn/themes/dark.css" />
+    <script type="module" src="../js/shoelace/dark.js"></script><!-- Shoelace (dark theme), bundled -->
 
     <!-- Add jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>

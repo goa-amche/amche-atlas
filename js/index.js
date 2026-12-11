@@ -1,6 +1,9 @@
 /**
  * The Single Entry Point
  */
+// First: installs window.$, window.turf and window.marked, which the modules
+// below call as globals. Must stay above the other imports.
+import './vendor/globals.js';
 import { LayerRegistry } from './layer-registry.js';
 import './mapbox-api.js';
 import { MapInitializer } from './map-init.js';

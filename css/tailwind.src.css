@@ -1,0 +1,43 @@
+/*
+ * Tailwind source. Compiled to css/tailwind.css by `npm run build:css`
+ * (wired into `npm run build` and `npm run dev`), which every page then
+ * loads as a plain stylesheet.
+ *
+ * This replaces the two runtime CDN compilers the pages used to load:
+ * `@tailwindcss/browser@4` on index.html and the v3 `cdn.tailwindcss.com`
+ * Play CDN on eight other pages. Those shipped a CSS compiler to the browser
+ * (280-398 KB each) and compiled styles on every page load; the Play CDN is
+ * also documented by Tailwind as development-only. Having v3 on some pages
+ * and v4 on others meant two different default palettes and preflights in one
+ * app, which is why shared UI did not look the same across them.
+ *
+ * Compiled rather than imported through Vite because css/ is served by the
+ * static-copy plugin, outside Vite's pipeline, and because pages/*.html and
+ * sound/index.html have no module script for Vite to attach a stylesheet to.
+ * One static artifact covers every page uniformly.
+ */
+
+@import "tailwindcss";
+
+/* Scanned for class names. Explicit because this file lives in css/, so the
+ * default scan base would be css/ rather than the project root. Keep in sync
+ * when a new page or a class-bearing module is added. */
+@source "../*.html";
+@source "../pages/*.html";
+@source "../bus/*.html";
+@source "../game/*.html";
+@source "../sound/*.html";
+@source "../warper/*.html";
+@source "../timelapse/*.html";
+@source "../js/**/*.js";
+
+/* Ported from the inline `tailwind.config` that bus/index.html set for the
+ * v3 Play CDN. In v4 theme values are CSS custom properties, and a
+ * --color-* entry generates the matching bg-/text-/border- utilities. */
+@theme {
+    --color-transit-blue: #1e40af;
+    --color-transit-green: #059669;
+    --color-transit-orange: #ea580c;
+    --color-sim-dark: #0f172a;
+    --color-sim-darker: #020617;
+}
