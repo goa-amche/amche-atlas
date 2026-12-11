@@ -3260,10 +3260,10 @@ body.console-find .marker-docked {
     color: var(--console-ink) !important;
 }
 
-.mapboxgl-ctrl-top-right button.active,
-.mapboxgl-ctrl-top-right button[aria-pressed="true"],
-.maplibregl-ctrl-top-right button.active,
-.maplibregl-ctrl-top-right button[aria-pressed="true"] {
+.mapboxgl-ctrl-top-right .mapboxgl-ctrl:not(.mapboxgl-ctrl-attrib) button.active,
+.mapboxgl-ctrl-top-right .mapboxgl-ctrl:not(.mapboxgl-ctrl-attrib) button[aria-pressed="true"],
+.maplibregl-ctrl-top-right .maplibregl-ctrl:not(.maplibregl-ctrl-attrib) button.active,
+.maplibregl-ctrl-top-right .maplibregl-ctrl:not(.maplibregl-ctrl-attrib) button[aria-pressed="true"] {
     background-color: var(--console-amber-soft) !important;
     color: var(--console-amber) !important;
 }
