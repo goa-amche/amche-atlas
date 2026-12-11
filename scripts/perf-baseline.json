@@ -2,14 +2,14 @@
   "index": {
     "url": "http://localhost:4036/?atlas=goa&layers=mapbox-satellite#12/15.305/73.971",
     "vitals": {
-      "dcl": 256,
-      "load": 258,
-      "fcp": 68,
-      "lcp": 252,
+      "dcl": 191,
+      "load": 195,
+      "fcp": 56,
+      "lcp": 216,
       "cls": 0.1238
     },
-    "requests": 109,
-    "totalKB": 10879,
+    "requests": 94,
+    "totalKB": 7022,
     "groups": {
       "shoelace": {
         "n": 19,
@@ -24,16 +24,16 @@
         "kb": 2158
       },
       "appBundle": {
-        "n": 18,
-        "kb": 2408
+        "n": 17,
+        "kb": 2395
       },
       "appCss": {
         "n": 0,
         "kb": 0
       },
       "config": {
-        "n": 20,
-        "kb": 539
+        "n": 6,
+        "kb": 176
       },
       "mapboxApi": {
         "n": 35,
@@ -45,20 +45,16 @@
       }
     },
     "byFrame": {
-      "73.971": 111
+      "73.971": 94
     },
     "duplicateFetches": [
-      {
-        "n": 2,
-        "url": "localhost:4036/config/_defaults.json"
-      },
       {
         "n": 2,
         "url": "raw.githubusercontent.com/ourgoaindata/cadastral-search/v1.0.0/data/cadastral_search.parquet"
       }
     ],
     "errors": {
-      "total": 48,
+      "total": 46,
       "mapboxTokenRelated": 34,
       "harnessBlocked": 12,
       "appLevel": 0,
@@ -67,18 +63,18 @@
     "spread": {
       "runs": 5,
       "requests": {
-        "min": 109,
-        "max": 111
+        "min": 94,
+        "max": 94
       }
     }
   },
   "map-export": {
     "url": "http://localhost:4036/map-export.html",
     "vitals": {
-      "dcl": 112,
-      "load": 113,
-      "fcp": 100,
-      "lcp": 132,
+      "dcl": 91,
+      "load": 91,
+      "fcp": 84,
+      "lcp": 120,
       "cls": 0.0008
     },
     "requests": 32,
@@ -139,11 +135,11 @@
   "map-creator": {
     "url": "http://localhost:4036/map-creator.html",
     "vitals": {
-      "dcl": 115,
-      "load": 118,
-      "fcp": 108,
-      "lcp": 108,
-      "cls": 0.0174
+      "dcl": 111,
+      "load": 112,
+      "fcp": 88,
+      "lcp": 88,
+      "cls": 0.0117
     },
     "requests": 50,
     "totalKB": 1073,
@@ -203,10 +199,10 @@
   "streetview": {
     "url": "http://localhost:4036/streetview.html",
     "vitals": {
-      "dcl": 11,
-      "load": 12,
-      "fcp": 24,
-      "lcp": 28,
+      "dcl": 15,
+      "load": 15,
+      "fcp": 20,
+      "lcp": 32,
       "cls": 0
     },
     "requests": 4,
@@ -267,10 +263,10 @@
   "map-export-layout": {
     "url": "http://localhost:4036/map-export-layout.html",
     "vitals": {
-      "dcl": 7,
-      "load": 228,
-      "fcp": 160,
-      "lcp": 160,
+      "dcl": 5,
+      "load": 125,
+      "fcp": 152,
+      "lcp": 152,
       "cls": 0
     },
     "requests": 3,
@@ -331,14 +327,14 @@
   "privacy": {
     "url": "http://localhost:4036/privacy.html",
     "vitals": {
-      "dcl": 111,
-      "load": 112,
-      "fcp": 24,
-      "lcp": 40,
+      "dcl": 85,
+      "load": 85,
+      "fcp": 20,
+      "lcp": 36,
       "cls": 0.0367
     },
-    "requests": 11,
-    "totalKB": 467,
+    "requests": 10,
+    "totalKB": 458,
     "groups": {
       "shoelace": {
         "n": 1,
@@ -353,8 +349,8 @@
         "kb": 85
       },
       "appBundle": {
-        "n": 7,
-        "kb": 357
+        "n": 6,
+        "kb": 349
       },
       "appCss": {
         "n": 0,
@@ -374,7 +370,7 @@
       }
     },
     "byFrame": {
-      "privacy.html": 11
+      "privacy.html": 10
     },
     "duplicateFetches": [],
     "errors": {
@@ -387,11 +383,11 @@
     "spread": {
       "runs": 5,
       "requests": {
-        "min": 11,
-        "max": 11
+        "min": 10,
+        "max": 10
       }
     }
   },
-  "__engine": "channel:chrome@158.0.8127.108",
+  "__engine": "playwright-chromium@160.0.8195.19",
   "__recorded": "2026-12-11"
 }

@@ -1,38 +1,37 @@
 {
   "_notes": [
     "Ceilings for scripts/perf-harness.mjs. Exceeding one fails the run (exit 1).",
-    "Ratcheted 2026-12-11 after the Tailwind and bundling work. Never raise a",
-    "ceiling to make a run pass — find the cause instead.",
+    "Ratcheted 2026-12-11 after the atlas-manifest work. Never raise a ceiling to",
+    "make a run pass — find the cause instead.",
     "",
-    "Progress against the pre-optimisation baseline (median, cold cache):",
-    "  index        427 -> 109 requests, 12365 -> 10879 KB",
-    "  privacy      220 ->  11 requests,  1281 ->   467 KB, CLS 1.037 -> 0.037",
-    "  map-export    82 ->  32 requests,   CLS 0.022 -> 0.001",
-    "  map-creator  104 ->  50 requests,  1434 ->  1073 KB",
+    "Journey from the pre-optimisation baseline (median, cold cache):",
+    "  index        427 -> 94 requests   (config alone: 20 -> 6, 530 -> 176 KB)",
+    "  privacy      220 -> 10 requests,  CLS 1.037 -> 0.037",
+    "  map-export    82 -> 32 requests,  CLS 0.022 -> 0.001",
+    "  map-creator  104 -> 50 requests",
     "",
-    "index is the one slack ceiling. Its request count is bimodal — five runs of",
-    "the identical pinned URL gave 109-111, but three-run samples have landed at",
-    "~220. Something in startup still races after the GeoIP lookup is blocked",
-    "(a glitch-phase investigation). The ceiling sits above the upper mode so it",
-    "does not flap; tighten it to ~125 once the race is fixed. Run index with",
-    "--runs 5 for a trustworthy median.",
+    "index was bimodal (109 vs ~220 requests) until the atlas configs were",
+    "deferred; it now measures 94-94 across five runs, so its ceiling is tight",
+    "again. If it starts flapping, the startup race is back — do not loosen this,",
+    "investigate. Note the harness blocks GeoIP for determinism, so stability",
+    "with the location lookup live is still unconfirmed.",
     "",
-    "cls 0.1 is the Core Web Vitals 'good' threshold. index sits at ~0.12 and",
-    "keeps a 0.15 ceiling pending the glitch phase; every other page is inside",
-    "the threshold and is held there.",
+    "cls 0.1 is the Core Web Vitals good threshold. index sits at ~0.12 and keeps",
+    "a 0.15 ceiling; every other page is inside the threshold and held there.",
     "",
-    "errors.appLevel is 0 everywhere and has no slack on any page.",
+    "errors.appLevel is 0 everywhere and has no slack.",
     "",
-    "Recorded on channel:chrome@158. The harness warns on an engine mismatch;",
-    "re-record rather than trusting cross-engine deltas."
+    "Baseline recorded on playwright-chromium@160. Earlier baselines used system",
+    "chrome@158; the harness warns on a mismatch. Re-record rather than comparing",
+    "across engines."
   ],
   "index": {
-    "requests": 240,
-    "totalKB": 11500,
+    "requests": 100,
+    "totalKB": 7630,
     "vitals.cls": 0.15,
     "errors.appLevel": 0,
     "groups.tailwindRuntime.n": 0,
-    "groups.cdn.n": 12
+    "groups.config.n": 8
   },
   "map-export": {
     "requests": 36,
@@ -52,13 +51,15 @@
     "requests": 8,
     "totalKB": 40,
     "vitals.cls": 0.1,
-    "errors.appLevel": 0
+    "errors.appLevel": 0,
+    "groups.tailwindRuntime.n": 0
   },
   "map-export-layout": {
     "requests": 8,
     "totalKB": 110,
     "vitals.cls": 0.1,
-    "errors.appLevel": 0
+    "errors.appLevel": 0,
+    "groups.tailwindRuntime.n": 0
   },
   "privacy": {
     "requests": 16,
