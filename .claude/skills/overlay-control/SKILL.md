@@ -62,7 +62,6 @@ What is left:
 | File | What is off |
 |---|---|
 | `js/map-orientation-control.js` | Still a raw `<svg>`. It is a compass whose parts rotate separately, so it is not a simple `<sl-icon>` swap — leave it unless you are rebuilding the rotation. |
-| the time control button | Rendered 30x30 against the rail's 36. **Fixed by fork PR #4** (`fix/overlay-rail-specificity`) — check whether that has merged before touching it. |
 
 The time button's cause is worth knowing, because the same trap applies to any
 control styling: the generic control theme in `css/styles.css` (~L2921) is
