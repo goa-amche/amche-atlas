@@ -15,7 +15,11 @@
     "lint:json": "node js/tests/lint-json.js",
     "bump:mapbox-gl": "node scripts/bump-mapbox-gl.js",
     "bump:maplibre-gl": "node scripts/bump-maplibre-gl.js",
-    "bump:gl": "node scripts/bump-mapbox-gl.js latest && node scripts/bump-maplibre-gl.js latest"
+    "bump:gl": "node scripts/bump-mapbox-gl.js latest && node scripts/bump-maplibre-gl.js latest",
+    "perf": "node scripts/perf-harness.mjs --page index",
+    "perf:all": "node scripts/perf-harness.mjs --all",
+    "perf:baseline": "node scripts/perf-harness.mjs --all --save-baseline",
+    "preview:perf": "vite preview --port 4036"
   },
   "keywords": [
     "goa",

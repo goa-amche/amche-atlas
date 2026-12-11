@@ -1,0 +1,64 @@
+{
+  "_notes": [
+    "Ceilings for scripts/perf-harness.mjs. Exceeding one fails the run (exit 1).",
+    "Recorded 2026-12-11 on the dev branch, pre-optimisation, as the median of 3",
+    "cold-cache runs. Ceilings sit just above that so they catch regressions now,",
+    "and are meant to be RATCHETED DOWN as each phase lands.",
+    "Never raise a ceiling to make a run pass.",
+    "",
+    "index's request count is bimodal (~320 or ~427 for the identical pinned URL).",
+    "Something in startup is still racing after the GeoIP lookup is blocked; this is",
+    "a glitch-phase investigation. Its ceiling is set above the upper mode, and the",
+    "harness prints the per-run spread so a widening race stays visible. Always run",
+    "index with --runs 3 or more.",
+    "",
+    "cls: 0.1 is the Core Web Vitals 'good' threshold. Two pages already exceed it",
+    "and carry a knowingly-slack ceiling with the real target noted:",
+    "  privacy  1.05 -> target 0.1 (measured ~1.04, a severe shift)",
+    "  index    0.15 -> target 0.1 (measured ~0.12-0.13)",
+    "",
+    "errors.appLevel is 0 on every page today. Keep it there — it is the one number",
+    "with no slack. Mapbox 403s from the domain-restricted token and requests the",
+    "harness itself blocks are counted separately and excluded.",
+    "",
+    "Baseline recorded on channel:chrome@158. The harness warns when the engine",
+    "differs; re-record before trusting deltas on another engine."
+  ],
+  "index": {
+    "requests": 450,
+    "totalKB": 13000,
+    "vitals.cls": 0.15,
+    "errors.appLevel": 0,
+    "groups.tailwindRuntime.n": 1
+  },
+  "map-export": {
+    "requests": 90,
+    "totalKB": 540,
+    "vitals.cls": 0.1,
+    "errors.appLevel": 0
+  },
+  "map-creator": {
+    "requests": 112,
+    "totalKB": 1520,
+    "vitals.cls": 0.1,
+    "errors.appLevel": 0
+  },
+  "streetview": {
+    "requests": 8,
+    "totalKB": 40,
+    "vitals.cls": 0.1,
+    "errors.appLevel": 0
+  },
+  "map-export-layout": {
+    "requests": 8,
+    "totalKB": 110,
+    "vitals.cls": 0.1,
+    "errors.appLevel": 0
+  },
+  "privacy": {
+    "requests": 232,
+    "totalKB": 1360,
+    "vitals.cls": 1.05,
+    "errors.appLevel": 0
+  }
+}

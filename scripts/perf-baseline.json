@@ -1,0 +1,450 @@
+{
+  "index": {
+    "url": "http://localhost:4036/?atlas=goa&layers=mapbox-satellite#12/15.305/73.971",
+    "vitals": {
+      "dcl": 369,
+      "load": 411,
+      "fcp": 80,
+      "lcp": 256,
+      "cls": 0.1241
+    },
+    "requests": 427,
+    "totalKB": 12365,
+    "groups": {
+      "shoelace": {
+        "n": 272,
+        "kb": 834
+      },
+      "tailwindRuntime": {
+        "n": 1,
+        "kb": 280
+      },
+      "cdn": {
+        "n": 284,
+        "kb": 3934
+      },
+      "appBundle": {
+        "n": 17,
+        "kb": 1896
+      },
+      "appCss": {
+        "n": 0,
+        "kb": 0
+      },
+      "config": {
+        "n": 20,
+        "kb": 539
+      },
+      "mapboxApi": {
+        "n": 90,
+        "kb": 334
+      },
+      "fonts": {
+        "n": 1,
+        "kb": 6
+      }
+    },
+    "byFrame": {
+      "73.971": 393,
+      "map-export.html": 34
+    },
+    "duplicateFetches": [
+      {
+        "n": 2,
+        "url": "localhost:4036/assets/vite/modulepreload-polyfill-B5Qt9EMX.js"
+      },
+      {
+        "n": 2,
+        "url": "localhost:4036/assets/vite/analytics-BLzIeEvp.js"
+      },
+      {
+        "n": 2,
+        "url": "localhost:4036/config/_defaults.json"
+      },
+      {
+        "n": 2,
+        "url": "cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.1/cdn/assets/icons/chevron-right.svg"
+      },
+      {
+        "n": 2,
+        "url": "cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.1/cdn/assets/icons/geo-alt.svg"
+      },
+      {
+        "n": 2,
+        "url": "cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.1/cdn/assets/icons/x-lg.svg"
+      },
+      {
+        "n": 2,
+        "url": "cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.1/cdn/assets/icons/arrow-left.svg"
+      },
+      {
+        "n": 2,
+        "url": "cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.19.1/cdn/assets/icons/download.svg"
+      },
+      {
+        "n": 2,
+        "url": "api.mapbox.com/raster/v1/mapbox.mapbox-terrain-dem-v1/10/722/468.webp?sku=101xPJElxvD1a&access_token=pk.eyJ1Ij"
+      },
+      {
+        "n": 2,
+        "url": "api.mapbox.com/v4/mapbox.terrain-rgb/13/5779/3744.webp?sku=101xPJElxvD1a&access_token=pk.eyJ1Ijoib3NtaW5kaWEiL"
+      },
+      {
+        "n": 2,
+        "url": "api.mapbox.com/v4/mapbox.terrain-rgb/13/5778/3744.webp?sku=101xPJElxvD1a&access_token=pk.eyJ1Ijoib3NtaW5kaWEiL"
+      },
+      {
+        "n": 2,
+        "url": "api.mapbox.com/v4/mapbox.terrain-rgb/13/5778/3742.webp?sku=101xPJElxvD1a&access_token=pk.eyJ1Ijoib3NtaW5kaWEiL"
+      },
+      {
+        "n": 2,
+        "url": "api.mapbox.com/v4/mapbox.terrain-rgb/13/5779/3745.webp?sku=101xPJElxvD1a&access_token=pk.eyJ1Ijoib3NtaW5kaWEiL"
+      },
+      {
+        "n": 2,
+        "url": "api.mapbox.com/v4/mapbox.terrain-rgb/13/5781/3743.webp?sku=101xPJElxvD1a&access_token=pk.eyJ1Ijoib3NtaW5kaWEiL"
+      },
+      {
+        "n": 2,
+        "url": "api.mapbox.com/v4/mapbox.terrain-rgb/13/5780/3741.webp?sku=101xPJElxvD1a&access_token=pk.eyJ1Ijoib3NtaW5kaWEiL"
+      }
+    ],
+    "errors": {
+      "total": 121,
+      "mapboxTokenRelated": 101,
+      "harnessBlocked": 18,
+      "appLevel": 0,
+      "samples": []
+    },
+    "spread": {
+      "runs": 3,
+      "requests": {
+        "min": 320,
+        "max": 427
+      }
+    }
+  },
+  "map-export": {
+    "url": "http://localhost:4036/map-export.html",
+    "vitals": {
+      "dcl": 109,
+      "load": 109,
+      "fcp": 112,
+      "lcp": 128,
+      "cls": 0.0219
+    },
+    "requests": 82,
+    "totalKB": 487,
+    "groups": {
+      "shoelace": {
+        "n": 77,
+        "kb": 334
+      },
+      "tailwindRuntime": {
+        "n": 0,
+        "kb": 0
+      },
+      "cdn": {
+        "n": 77,
+        "kb": 334
+      },
+      "appBundle": {
+        "n": 3,
+        "kb": 22
+      },
+      "appCss": {
+        "n": 0,
+        "kb": 0
+      },
+      "config": {
+        "n": 0,
+        "kb": 0
+      },
+      "mapboxApi": {
+        "n": 0,
+        "kb": 0
+      },
+      "fonts": {
+        "n": 0,
+        "kb": 0
+      }
+    },
+    "byFrame": {
+      "map-export.html": 82
+    },
+    "duplicateFetches": [],
+    "errors": {
+      "total": 0,
+      "mapboxTokenRelated": 0,
+      "harnessBlocked": 0,
+      "appLevel": 0,
+      "samples": []
+    },
+    "spread": {
+      "runs": 3,
+      "requests": {
+        "min": 82,
+        "max": 82
+      }
+    }
+  },
+  "map-creator": {
+    "url": "http://localhost:4036/map-creator.html",
+    "vitals": {
+      "dcl": 271,
+      "load": 273,
+      "fcp": 232,
+      "lcp": 232,
+      "cls": 0.0117
+    },
+    "requests": 104,
+    "totalKB": 1434,
+    "groups": {
+      "shoelace": {
+        "n": 91,
+        "kb": 331
+      },
+      "tailwindRuntime": {
+        "n": 2,
+        "kb": 398
+      },
+      "cdn": {
+        "n": 91,
+        "kb": 331
+      },
+      "appBundle": {
+        "n": 9,
+        "kb": 499
+      },
+      "appCss": {
+        "n": 0,
+        "kb": 0
+      },
+      "config": {
+        "n": 0,
+        "kb": 0
+      },
+      "mapboxApi": {
+        "n": 0,
+        "kb": 0
+      },
+      "fonts": {
+        "n": 0,
+        "kb": 0
+      }
+    },
+    "byFrame": {
+      "map-creator.html": 104
+    },
+    "duplicateFetches": [],
+    "errors": {
+      "total": 0,
+      "mapboxTokenRelated": 0,
+      "harnessBlocked": 0,
+      "appLevel": 0,
+      "samples": []
+    },
+    "spread": {
+      "runs": 3,
+      "requests": {
+        "min": 104,
+        "max": 104
+      }
+    }
+  },
+  "streetview": {
+    "url": "http://localhost:4036/streetview.html",
+    "vitals": {
+      "dcl": 16,
+      "load": 16,
+      "fcp": 24,
+      "lcp": 28,
+      "cls": 0
+    },
+    "requests": 4,
+    "totalKB": 8,
+    "groups": {
+      "shoelace": {
+        "n": 0,
+        "kb": 0
+      },
+      "tailwindRuntime": {
+        "n": 0,
+        "kb": 0
+      },
+      "cdn": {
+        "n": 0,
+        "kb": 0
+      },
+      "appBundle": {
+        "n": 3,
+        "kb": 5
+      },
+      "appCss": {
+        "n": 0,
+        "kb": 0
+      },
+      "config": {
+        "n": 0,
+        "kb": 0
+      },
+      "mapboxApi": {
+        "n": 0,
+        "kb": 0
+      },
+      "fonts": {
+        "n": 0,
+        "kb": 0
+      }
+    },
+    "byFrame": {
+      "streetview.html": 4
+    },
+    "duplicateFetches": [],
+    "errors": {
+      "total": 0,
+      "mapboxTokenRelated": 0,
+      "harnessBlocked": 0,
+      "appLevel": 0,
+      "samples": []
+    },
+    "spread": {
+      "runs": 3,
+      "requests": {
+        "min": 4,
+        "max": 4
+      }
+    }
+  },
+  "map-export-layout": {
+    "url": "http://localhost:4036/map-export-layout.html",
+    "vitals": {
+      "dcl": 7,
+      "load": 273,
+      "fcp": 164,
+      "lcp": 164,
+      "cls": 0
+    },
+    "requests": 3,
+    "totalKB": 72,
+    "groups": {
+      "shoelace": {
+        "n": 0,
+        "kb": 0
+      },
+      "tailwindRuntime": {
+        "n": 0,
+        "kb": 0
+      },
+      "cdn": {
+        "n": 0,
+        "kb": 0
+      },
+      "appBundle": {
+        "n": 0,
+        "kb": 0
+      },
+      "appCss": {
+        "n": 0,
+        "kb": 0
+      },
+      "config": {
+        "n": 0,
+        "kb": 0
+      },
+      "mapboxApi": {
+        "n": 0,
+        "kb": 0
+      },
+      "fonts": {
+        "n": 2,
+        "kb": 60
+      }
+    },
+    "byFrame": {
+      "map-export-layout.html": 3
+    },
+    "duplicateFetches": [],
+    "errors": {
+      "total": 0,
+      "mapboxTokenRelated": 0,
+      "harnessBlocked": 0,
+      "appLevel": 0,
+      "samples": []
+    },
+    "spread": {
+      "runs": 3,
+      "requests": {
+        "min": 3,
+        "max": 3
+      }
+    }
+  },
+  "privacy": {
+    "url": "http://localhost:4036/privacy.html",
+    "vitals": {
+      "dcl": 415,
+      "load": 415,
+      "fcp": 20,
+      "lcp": 196,
+      "cls": 1.0367
+    },
+    "requests": 220,
+    "totalKB": 1281,
+    "groups": {
+      "shoelace": {
+        "n": 212,
+        "kb": 764
+      },
+      "tailwindRuntime": {
+        "n": 2,
+        "kb": 398
+      },
+      "cdn": {
+        "n": 213,
+        "kb": 849
+      },
+      "appBundle": {
+        "n": 3,
+        "kb": 10
+      },
+      "appCss": {
+        "n": 0,
+        "kb": 0
+      },
+      "config": {
+        "n": 0,
+        "kb": 0
+      },
+      "mapboxApi": {
+        "n": 0,
+        "kb": 0
+      },
+      "fonts": {
+        "n": 1,
+        "kb": 6
+      }
+    },
+    "byFrame": {
+      "privacy.html": 220
+    },
+    "duplicateFetches": [],
+    "errors": {
+      "total": 0,
+      "mapboxTokenRelated": 0,
+      "harnessBlocked": 0,
+      "appLevel": 0,
+      "samples": []
+    },
+    "spread": {
+      "runs": 3,
+      "requests": {
+        "min": 220,
+        "max": 220
+      }
+    }
+  },
+  "__engine": "channel:chrome@158.0.8127.108",
+  "__recorded": "2026-12-11"
+}
