@@ -1,6 +1,34 @@
 import levenshtein from 'fast-levenshtein'
-import { asyncBufferFromUrl, parquetMetadataAsync, parquetReadObjects } from 'hyparquet'
-import { compressors } from 'hyparquet-compressors'
+/**
+ * hyparquet, its compressors and their bignumber.js dependency are ~371 KB of
+ * source — a quarter of the main entry chunk — for a feature most visitors
+ * never reach. Imported on first use instead of at module load, so they land
+ * in their own chunk: atlases with no `cadastralSearch` block never fetch
+ * them at all, and where prewarmCadastral() does run it no longer holds up
+ * parsing and evaluating the main bundle.
+ *
+ * Resolved once and reused; both call sites are already async.
+ */
+let parquetLibPromise = null
+function parquetLib() {
+    if (!parquetLibPromise) {
+        parquetLibPromise = Promise.all([
+            import('hyparquet'),
+            import('hyparquet-compressors'),
+        ]).then(([hyparquet, compressorsModule]) => ({
+            asyncBufferFromUrl: hyparquet.asyncBufferFromUrl,
+            parquetMetadataAsync: hyparquet.parquetMetadataAsync,
+            parquetReadObjects: hyparquet.parquetReadObjects,
+            compressors: compressorsModule.compressors,
+        })).catch(err => {
+            // Don't cache a failed load: a transient network error would
+            // otherwise disable cadastral search for the rest of the session.
+            parquetLibPromise = null
+            throw err
+        })
+    }
+    return parquetLibPromise
+}
 
 let parquetUrl = null
 let villagesUrl = null
@@ -85,6 +113,7 @@ async function _loadVillageList() {
 }
 
 async function _loadParquet() {
+    const { asyncBufferFromUrl, parquetMetadataAsync } = await parquetLib()
     parquetFile = rangeCachedBuffer(await asyncBufferFromUrl({ url: parquetUrl }))
     parquetMetadata = await parquetMetadataAsync(parquetFile)
 
@@ -198,14 +227,17 @@ function readRowGroupRows(range) {
 
     // Passing the already-parsed metadata is essential: without it hyparquet
     // re-fetches and re-parses the 512kb footer on every single read.
-    const promise = prefetchRowGroup(range).then(() => parquetReadObjects({
-        file: parquetFile,
-        metadata: parquetMetadata,
-        compressors,
-        columns: PLOT_COLUMNS,
-        rowStart: range.start,
-        rowEnd: range.end,
-    })).catch(err => {
+    const promise = prefetchRowGroup(range).then(async () => {
+        const { parquetReadObjects, compressors } = await parquetLib()
+        return parquetReadObjects({
+            file: parquetFile,
+            metadata: parquetMetadata,
+            compressors,
+            columns: PLOT_COLUMNS,
+            rowStart: range.start,
+            rowEnd: range.end,
+        })
+    }).catch(err => {
         rowGroupCache.delete(range.start)
         throw err
     })

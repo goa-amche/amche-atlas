@@ -62,7 +62,14 @@ What is left:
 | File | What is off |
 |---|---|
 | `js/map-orientation-control.js` | Still a raw `<svg>`. It is a compass whose parts rotate separately, so it is not a simple `<sl-icon>` swap — leave it unless you are rebuilding the rotation. |
-| the time control button | Renders 30x30 against the rail's 36. In scope for "controls should match their neighbours". |
+
+The time button's cause is worth knowing, because the same trap applies to any
+control styling: the generic control theme in `css/styles.css` (~L2921) is
+`!important`, and its `:not(.map-orientation-btn):not(.map-orientation-tilt)`
+exclusions pushed it to specificity (0,4,1) — above the rail's own `!important`
+rules in `css/map-console.css` at (0,3,1), so the rail's sizing never applied.
+The fix was to move the exclusions into `:where()`, which contributes no
+specificity. Prefer `:where()` for exclusions in these shared rules.
 
 `map-measure-control.js` keeps the container class `maplibregl-measures`. It
 is a misnomer inherited from upstream sample code, but the stylesheets key off
