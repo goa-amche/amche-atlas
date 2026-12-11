@@ -39,3 +39,8 @@ css/tailwind.css
 
 # Playwright MCP scratch output
 .playwright-mcp/
+
+# Playwright (report/ is already ignored above)
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
