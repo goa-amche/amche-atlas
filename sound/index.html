@@ -11,7 +11,7 @@
     </script>
 
     <link href='https://api.mapbox.com/mapbox-gl-js/v3.33.0-rc.1/mapbox-gl.css' rel='stylesheet' />
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/tailwind.css">
     <style>
         @keyframes pulse {
             0% {
@@ -68,11 +68,11 @@
 
 <body class="bg-gray-100">
     <div id="map-overlay" class="absolute top-0 left-0 right-0 z-10">
-        <div id="export-panel" class="bg-black bg-opacity-70 p-2 flex justify-center">
+        <div id="export-panel" class="bg-black/70 p-2 flex justify-center">
             <button id="exportBtn"
                 class="bg-yellow-500 hover:bg-yellow-700 text-white font-bold py-2 px-4 rounded">Download CSV</button>
         </div>
-        <div id="info-panel" class="bg-black bg-opacity-70 text-white p-4">
+        <div id="info-panel" class="bg-black/70 text-white p-4">
             <div class="flex flex-col items-center mb-4">
                 <div id="sound-meter" class="w-full h-8 bg-gray-700 rounded-full overflow-hidden flex mb-2">
                     <!-- Meter bars will be dynamically added here -->
@@ -96,7 +96,7 @@
                 </div>
             </div>
         </div>
-        <div id="control-panel" class="bg-black bg-opacity-70 p-2 flex justify-center">
+        <div id="control-panel" class="bg-black/70 p-2 flex justify-center">
             <button id="pauseBtn"
                 class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2">Pause</button>
             <button id="resumeBtn" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded mr-2"
