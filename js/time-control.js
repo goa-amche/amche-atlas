@@ -1,6 +1,7 @@
 /**
  * Time Control
  */
+import { button } from './console/find-rows.js';
 
 export class TimeControl {
     constructor(options = {}) {
@@ -29,52 +30,13 @@ export class TimeControl {
     onAdd(map) {
         this._map = map;
 
-        // Create container with jQuery
         this._container = $('<div>', {
-            class: 'mapboxgl-ctrl mapboxgl-ctrl-group time-control',
-            css: {
-                display: 'none' // Start hidden until we check for time-based layers
-            }
+            class: 'mapboxgl-ctrl mapboxgl-ctrl-group time-control'
         })[0];
 
-        // Create button with jQuery
-        const $button = $('<button>', {
-            class: 'mapboxgl-ctrl-icon',
-            type: 'button',
-            'aria-label': 'Time Controls',
-            css: {
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '30px',
-                height: '30px',
-                fontSize: '16px',
-                color: '#666'
-            }
-        });
-
-        // Create clock icon (using unicode clock symbol)
-        const $icon = $('<span>', {
-            text: '🕐',
-            css: {
-                display: 'block',
-                lineHeight: '1'
-            }
-        });
-
-        // Add event handlers using jQuery
-        $button
-            .append($icon)
-            .on('click', () => {
-                this._togglePanel();
-            })
-            .on('mouseenter', function () {
-                $(this).css('backgroundColor', '#f0f0f0');
-            })
-            .on('mouseleave', function () {
-                $(this).css('backgroundColor', '#ffffff');
-            })
-            .appendTo(this._container);
+        const timeButton = button('mapboxgl-ctrl-icon time-control-btn', 'clock', 'Time controls');
+        timeButton.addEventListener('click', () => this._togglePanel());
+        this._container.appendChild(timeButton);
 
         // Create panel
         this._createPanel();
@@ -106,68 +68,24 @@ export class TimeControl {
     }
 
     _createPanel() {
-        // Create panel container
-        this._panel = $('<div>', {
-            class: 'time-control-panel',
-            css: {
-                position: 'absolute',
-                top: '40px',
-                right: '10px',
-                width: '300px',
-                backgroundColor: 'white',
-                border: '1px solid #ccc',
-                borderRadius: '4px',
-                padding: '15px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-                zIndex: '1000',
-                display: 'none',
-                fontSize: '14px'
-            }
-        });
+        this._panel = $('<div>', { class: 'time-control-panel' });
 
-        // Create panel content
         const $content = $('<div>');
 
-        // Title
-        const $title = $('<h3>', {
-            text: 'Time Controls',
-            css: {
-                margin: '0 0 15px 0',
-                fontSize: '16px',
-                fontWeight: 'bold',
-                color: '#333'
-            }
-        });
+        const $title = $('<h3>', { class: 'time-control-title', text: 'Time Controls' });
 
-        // Date/Time input container
-        const $inputContainer = $('<div>', {
-            css: {
-                marginBottom: '15px'
-            }
-        });
-
+        const $inputContainer = $('<div>', { class: 'time-control-field' });
         const $inputLabel = $('<label>', {
-            text: 'Selected Date & Time',
-            css: {
-                display: 'block',
-                marginBottom: '5px',
-                fontWeight: '500'
-            }
+            class: 'time-control-label',
+            for: 'time-control-datetime',
+            text: 'Selected Date & Time'
         });
-
         const $dateTimeInput = $('<input>', {
+            class: 'time-control-input',
             type: 'datetime-local',
-            id: 'time-control-datetime',
-            css: {
-                width: '100%',
-                padding: '8px',
-                borderRadius: '3px',
-                border: '1px solid #ccc',
-                fontSize: '14px'
-            }
+            id: 'time-control-datetime'
         });
 
-        // Set initial value to current date/time
         this._updateDateTimeInput($dateTimeInput);
 
         $inputContainer.append($inputLabel, $dateTimeInput);
@@ -175,32 +93,16 @@ export class TimeControl {
         // Range-start input container — only shown when an active layer
         // needs a date range (e.g. a Planetary Computer mosaic search)
         // rather than a single as-of date.
-        const $rangeStartContainer = $('<div>', {
-            css: {
-                marginBottom: '15px',
-                display: 'none'
-            }
-        });
-
+        const $rangeStartContainer = $('<div>', { class: 'time-control-field time-control-range' });
         const $rangeStartLabel = $('<label>', {
-            text: 'Range Start',
-            css: {
-                display: 'block',
-                marginBottom: '5px',
-                fontWeight: '500'
-            }
+            class: 'time-control-label',
+            for: 'time-control-range-start',
+            text: 'Range Start'
         });
-
         const $rangeStartInput = $('<input>', {
+            class: 'time-control-input',
             type: 'datetime-local',
-            id: 'time-control-range-start',
-            css: {
-                width: '100%',
-                padding: '8px',
-                borderRadius: '3px',
-                border: '1px solid #ccc',
-                fontSize: '14px'
-            }
+            id: 'time-control-range-start'
         });
 
         this._updateRangeStartInput($rangeStartInput);
@@ -208,77 +110,36 @@ export class TimeControl {
         $rangeStartContainer.append($rangeStartLabel, $rangeStartInput);
         this._$rangeStartContainer = $rangeStartContainer;
 
-        // Slider container
-        const $sliderContainer = $('<div>', {
-            css: {
-                marginBottom: '15px'
-            }
-        });
-
+        const $sliderContainer = $('<div>', { class: 'time-control-field' });
         const $sliderLabel = $('<label>', {
-            text: 'Time Range (Days Back)',
-            css: {
-                display: 'block',
-                marginBottom: '5px',
-                fontWeight: '500'
-            }
+            class: 'time-control-label',
+            for: 'time-control-slider',
+            text: 'Time Range (Days Back)'
         });
-
         const $slider = $('<input>', {
+            class: 'time-control-slider',
             type: 'range',
             id: 'time-control-slider',
             min: 0,
             max: this.options.maxDaysBack,
-            step: 1, // Step by days
-            value: this.options.initialDaysBack,
-            css: {
-                width: '100%',
-                marginBottom: '5px'
-            }
+            step: 1,
+            value: this.options.initialDaysBack
         });
-
         const $sliderValue = $('<span>', {
-            id: 'time-control-slider-value',
-            css: {
-                fontSize: '12px',
-                color: '#666',
-                fontWeight: 'bold'
-            }
+            class: 'time-control-slider-value',
+            id: 'time-control-slider-value'
         });
 
         this._updateSliderLabel($sliderValue, this.options.initialDaysBack);
 
         $sliderContainer.append($sliderLabel, $slider, $sliderValue);
 
-        // Info text
         const $infoText = $('<div>', {
-            text: 'Drag slider to go back in time (24 hour increments) or edit the date/time directly.',
-            css: {
-                fontSize: '12px',
-                color: '#666',
-                fontStyle: 'italic',
-                marginBottom: '15px'
-            }
+            class: 'time-control-info',
+            text: 'Drag slider to go back in time (24 hour increments) or edit the date/time directly.'
         });
 
-        // Close button
-        const $closeButton = $('<button>', {
-            text: '×',
-            css: {
-                position: 'absolute',
-                top: '5px',
-                right: '10px',
-                background: 'none',
-                border: 'none',
-                fontSize: '18px',
-                cursor: 'pointer',
-                color: '#999',
-                padding: '0',
-                width: '20px',
-                height: '20px',
-                lineHeight: '1'
-            }
-        });
+        const $closeButton = $(button('time-control-close', 'x-lg', 'Close time controls'));
 
         // Assemble panel
         $content.append($title, $inputContainer, $rangeStartContainer, $sliderContainer, $infoText);
@@ -390,7 +251,7 @@ export class TimeControl {
     }
 
     _togglePanel() {
-        if (this._panel.css('display') === 'none') {
+        if (!this._panel.hasClass('time-control-panel--open')) {
             this._showPanel();
         } else {
             this._hidePanel();
@@ -398,11 +259,13 @@ export class TimeControl {
     }
 
     _showPanel() {
-        $(this._panel).show();
+        $(this._panel).addClass('time-control-panel--open');
+        $(this._container).find('.time-control-btn').addClass('active');
     }
 
     _hidePanel() {
-        $(this._panel).hide();
+        $(this._panel).removeClass('time-control-panel--open');
+        $(this._container).find('.time-control-btn').removeClass('active');
     }
 
     _emitTimeChangeEvent() {

@@ -3276,16 +3276,6 @@ body.console-find .marker-docked {
     color: var(--console-amber);
 }
 
-.maplibregl-measures .measure-tools button svg,
-.maplibregl-measures .measure-tools button svg path {
-    fill: var(--console-ink-2) !important;
-}
-
-.maplibregl-measures .measure-tools button.active svg,
-.maplibregl-measures .measure-tools button.active svg path {
-    fill: var(--console-amber) !important;
-}
-
 @media (max-width: 480px) {
     .mapboxgl-ctrl-top-right .mapboxgl-ctrl-group:not(.mapboxgl-ctrl-attrib) button,
     .maplibregl-ctrl-top-right .maplibregl-ctrl-group:not(.maplibregl-ctrl-attrib) button {

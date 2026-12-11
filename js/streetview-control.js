@@ -16,6 +16,7 @@
  */
 
 import { resolveNearestImageId } from './mapillary-utils.js';
+import { button } from './console/find-rows.js';
 
 const STREETVIEW_LAYER_IDS = ['mapillary-coverage', 'mapillary-coverage-photos'];
 const BASE_PITCH = 65;
@@ -37,10 +38,10 @@ function polarToXY(cx, cy, r, angleDeg) {
 
 function createPositionMarkerEl() {
     const el = document.createElement('div');
-    el.style.cssText = 'width:100px;height:100px;pointer-events:none;';
-    el.innerHTML = '<svg width="100" height="100" viewBox="0 0 100 100" style="overflow:visible;">'
-        + '<path class="sv-cone-path" fill="rgba(5,203,99,0.35)" stroke="rgba(5,203,99,0.7)" stroke-width="1"></path>'
-        + '<circle cx="50" cy="50" r="6" fill="#05CB63" stroke="#ffffff" stroke-width="2"></circle>'
+    el.className = 'sv-position-marker';
+    el.innerHTML = '<svg viewBox="0 0 100 100">'
+        + '<path class="sv-cone-path"></path>'
+        + '<circle class="sv-position-dot" cx="50" cy="50" r="6"></circle>'
         + '</svg>';
     return el;
 }
@@ -106,54 +107,31 @@ export class StreetviewControl {
         this._container = document.createElement('div');
         this._container.className = 'map-scale-tool-card';
 
-        const button = document.createElement('button');
-        button.className = 'map-scale-tool-btn';
-        button.type = 'button';
-        button.title = 'Street View';
-        button.setAttribute('aria-label', 'Street View');
-        button.innerHTML = '<sl-icon name="camera"></sl-icon>';
-        button.addEventListener('click', () => this._togglePanel());
+        const trigger = button('map-scale-tool-btn', 'camera', 'Street View');
+        trigger.addEventListener('click', () => this._togglePanel());
 
-        this._container.appendChild(button);
+        this._container.appendChild(trigger);
         this._createPanel();
     }
 
     _createPanel() {
         this._panel = document.createElement('div');
-        this._panel.style.cssText = `
-            display: none;
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            width: 480px;
-            height: 360px;
-            min-width: 280px;
-            min-height: 200px;
-            max-width: calc(100% - 16px);
-            max-height: calc(100% - 16px);
-            background: #111827;
-            border-radius: 0;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-            z-index: 1000;
-            overflow: hidden;
-            resize: both;
-            flex-direction: column;
-        `;
+        this._panel.className = 'streetview-panel';
 
         const header = document.createElement('div');
-        header.style.cssText = 'flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; background: #0b1220; border-bottom: 1px solid #374151;';
-        header.innerHTML = '<span style="font-size: 11px; font-weight: 600; color: #9ca3af; letter-spacing: 0.06em;">STREET VIEW</span>';
+        header.className = 'streetview-panel-header';
+        const heading = document.createElement('span');
+        heading.className = 'streetview-panel-title';
+        heading.textContent = 'Street View';
+        header.appendChild(heading);
 
-        const closeButton = document.createElement('button');
-        closeButton.type = 'button';
-        closeButton.setAttribute('aria-label', 'Close Street View');
-        closeButton.innerHTML = '×';
-        closeButton.style.cssText = 'background: none; border: none; color: #9ca3af; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px;';
+        const closeButton = button('streetview-panel-close', 'x-lg', 'Close Street View');
         closeButton.addEventListener('click', () => this.close());
         header.appendChild(closeButton);
 
         this._iframe = document.createElement('iframe');
-        this._iframe.style.cssText = 'flex: 1; width: 100%; border: none; min-height: 0;';
+        this._iframe.className = 'streetview-panel-frame';
+        this._iframe.title = 'Street View';
 
         this._panel.appendChild(header);
         this._panel.appendChild(this._iframe);
@@ -170,7 +148,7 @@ export class StreetviewControl {
     }
 
     _togglePanel() {
-        if (this._panel.style.display === 'none') {
+        if (!this._isPanelOpen()) {
             this.open();
         } else {
             this.close();
@@ -182,8 +160,12 @@ export class StreetviewControl {
             this._iframe.src = 'streetview.html';
             this._iframeSrcLoaded = true;
         }
-        this._panel.style.display = 'flex';
+        this._panel.classList.add('streetview-panel--open');
         this._anchorPanelToTrigger();
+    }
+
+    _isPanelOpen() {
+        return this._panel.classList.contains('streetview-panel--open');
     }
 
     // Sits the panel's bottom edge just above the trigger, right-aligned with
@@ -191,7 +173,7 @@ export class StreetviewControl {
     // The top follows the height; max-height stops a drag on the resize handle
     // from growing it down past that edge.
     _anchorPanelToTrigger() {
-        if (this._panel.style.display === 'none') return;
+        if (!this._isPanelOpen()) return;
         const mapRect = this._map.getContainer().getBoundingClientRect();
         const triggerRect = this._container.getBoundingClientRect();
         if (!triggerRect.width) return;
@@ -206,7 +188,7 @@ export class StreetviewControl {
     }
 
     _hidePanel() {
-        this._panel.style.display = 'none';
+        this._panel.classList.remove('streetview-panel--open');
     }
 
     /**
@@ -311,16 +293,18 @@ export class StreetviewControl {
         if (this._collapsedForNoImage) return;
         this._collapsedForNoImage = true;
         this._savedPanelSize = { width: this._panel.style.width, height: this._panel.style.height };
-        this._panel.style.width = '300px';
-        this._panel.style.height = '150px';
+        this._panel.style.width = '';
+        this._panel.style.height = '';
+        this._panel.classList.add('streetview-panel--no-image');
     }
 
     _restorePanelSize() {
         if (!this._collapsedForNoImage) return;
         this._collapsedForNoImage = false;
+        this._panel.classList.remove('streetview-panel--no-image');
         if (this._savedPanelSize) {
-            this._panel.style.width = this._savedPanelSize.width || '480px';
-            this._panel.style.height = this._savedPanelSize.height || '360px';
+            this._panel.style.width = this._savedPanelSize.width;
+            this._panel.style.height = this._savedPanelSize.height;
         }
         this._savedPanelSize = null;
     }

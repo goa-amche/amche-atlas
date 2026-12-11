@@ -33,21 +33,7 @@ import { trackLog } from './gpx-log.js';
 import { MODE } from './map-orientation-modes.js';
 import { applyConsoleBrand } from './site-brand.js';
 import { takeConsoleState } from './atlas-memory.js';
-
-
-function button(className, iconName, title) {
-    const node = document.createElement('button');
-    node.type = 'button';
-    node.className = className;
-    node.title = title;
-    node.setAttribute('aria-label', title);
-    if (iconName) {
-        const glyph = document.createElement('sl-icon');
-        glyph.name = iconName;
-        node.appendChild(glyph);
-    }
-    return node;
-}
+import { button } from './console/find-rows.js';
 
 export class MapControlBar {
     constructor() {
