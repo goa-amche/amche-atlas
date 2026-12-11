@@ -884,9 +884,6 @@
 
     <!-- Application Scripts -->
     <link rel="stylesheet" href="css/tailwind.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script><!-- Add jQuery -->
-    <script defer src="https://cdn.jsdelivr.net/npm/@turf/turf@7/turf.min.js"></script>
-    <!-- Turf.js for geospatial operations -->
     <script>
         (function () {
             var asset = window.amche.RENDERER_ASSETS[window.amche.RENDERER];
@@ -907,7 +904,6 @@
     <!-- Bridges the chosen renderer's global onto `mapboxgl` for the rest of the app -->
     <script defer src="https://cdn.jsdelivr.net/npm/@mapbox/mapbox-gl-draw@1.5.0/dist/mapbox-gl-draw.js"></script>
     <!-- Mapbox GL Draw (for measure control) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/marked@14.1.3/marked.min.js"></script><!-- Mapbox GL JS -->
     <script>
         // @mapbox/search-js-web captures `globalThis.fetch` into a module-scoped variable
         // the moment it loads, so patching window.fetch AFTER it loads (e.g. from within
