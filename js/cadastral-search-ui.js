@@ -37,7 +37,6 @@ export class CadastralSearchUI {
         this._setupMobilePicker()
         this._hookMapboxSearchFocus()
         this._loadVillages()
-        this._trackPlotsReady()
     }
 
     isActive() {
@@ -235,8 +234,11 @@ export class CadastralSearchUI {
         this._syncTriggerLabels()
     }
 
-    // The plot table is a separate, much larger download than the village list.
-    // The field is too narrow for a message, so the spinner alone carries it.
+    // The plot table is a separate, much larger download than the village list
+    // (a ~512 KB parquet footer against 3 KB of villages), so it waits until
+    // the user opens survey search rather than loading with the page - see
+    // _setExpanded. The field is too narrow for a message, so the spinner
+    // alone carries it.
     _trackPlotsReady() {
         if (!this.surveyInput) return
         this._trackSurveyQuery(whenCadastralPlotsReady())
@@ -695,6 +697,7 @@ export class CadastralSearchUI {
         this.panel.classList.toggle('hidden', !expanded)
         this.consoleEl?.classList.toggle('survey-mode', expanded)
         this._syncToggleLabel()
+        if (expanded) this._trackPlotsReady()
         if (!expanded) this._clearResults()
     }
 

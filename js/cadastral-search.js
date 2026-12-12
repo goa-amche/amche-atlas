@@ -4,7 +4,7 @@ import levenshtein from 'fast-levenshtein'
  * source — a quarter of the main entry chunk — for a feature most visitors
  * never reach. Imported on first use instead of at module load, so they land
  * in their own chunk: atlases with no `cadastralSearch` block never fetch
- * them at all, and where prewarmCadastral() does run it no longer holds up
+ * them at all, and where survey search is opened it no longer holds up
  * parsing and evaluating the main bundle.
  *
  * Resolved once and reused; both call sites are already async.
@@ -247,11 +247,6 @@ function readRowGroupRows(range) {
         rowGroupCache.delete(rowGroupCache.keys().next().value)
     }
     return promise
-}
-
-export function prewarmCadastral() {
-    if (!isCadastralSearchEnabled()) return
-    lazyInit().catch(() => {})
 }
 
 export function parseCadastralQuery(query) {

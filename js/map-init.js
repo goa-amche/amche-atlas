@@ -5,7 +5,7 @@ import { LayerOrderManager } from './layer-order-manager.js';
 import { StatePersistence } from './state-persistence.js';
 import { MapSearchControl } from './map-search-control.js';
 import { SearchBoxControl } from './search-box-control.js';
-import { configureCadastralSearch, prewarmCadastral, isCadastralSearchEnabled } from './cadastral-search.js';
+import { configureCadastralSearch, isCadastralSearchEnabled } from './cadastral-search.js';
 import { isNominatimBackedOff, reportNominatimFailure, nominatimLanguage } from './nominatim-search.js';
 import { initCadastralSearchUI } from './cadastral-search-ui.js';
 import { MapExportControl } from './map-export-control.js';
@@ -325,7 +325,6 @@ export class MapInitializer {
 
         if (config.cadastralSearch?.parquetUrl && config.cadastralSearch?.villagesUrl) {
             configureCadastralSearch(config.cadastralSearch);
-            prewarmCadastral();
             MapInitializer._ensureCadastralSearchUI();
         }
 
@@ -1759,7 +1758,6 @@ export class MapInitializer {
 
         if (cadastralSearch?.parquetUrl && cadastralSearch?.villagesUrl) {
             configureCadastralSearch(cadastralSearch);
-            prewarmCadastral();
         }
     }
 
