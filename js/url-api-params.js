@@ -12,6 +12,7 @@
  */
 export const URL_API_PARAMS = [
     'renderer',
+    'mapbox-token',
     'atlas',
     'layers',
     'selected',

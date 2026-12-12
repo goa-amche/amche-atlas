@@ -42,6 +42,29 @@
     <script>
         window.amche = {};
         window.amche.MAPBOXGL_ACCESS_TOKEN = 'pk.eyJ1Ijoib3NtaW5kaWEiLCJhIjoiY202czRpbWdpMDNyZjJwczJqZXdkMGR1eSJ9.eQQf--msfqtZIamJN-KKVQ';
+        // The token above is restricted to amche.in, so every other origin - a
+        // fork's GitHub Pages deploy, a local production build - gets 403s from
+        // Mapbox and no basemap at all. Load once with ?mapbox-token=pk... to
+        // use your own instead; it is remembered for that origin and dropped
+        // from the URL so it cannot leak into a shared permalink. Clear it
+        // again with ?mapbox-token= on its own.
+        (function () {
+            try {
+                var url = new URL(window.location.href);
+                var override = url.searchParams.get('mapbox-token');
+                if (override !== null) {
+                    if (override) localStorage.setItem('amche.mapboxToken', override);
+                    else localStorage.removeItem('amche.mapboxToken');
+                    url.searchParams.delete('mapbox-token');
+                    window.history.replaceState(null, '', url.href);
+                }
+                var saved = localStorage.getItem('amche.mapboxToken');
+                if (saved) window.amche.MAPBOXGL_ACCESS_TOKEN = saved;
+            } catch (e) {
+                // Storage or history blocked (private mode, sandboxed iframe) -
+                // keep the built-in token.
+            }
+        })();
     </script>
 
     <!-- Tailwind CSS (built by npm run build:css) -->

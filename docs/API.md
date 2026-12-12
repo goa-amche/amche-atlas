@@ -59,6 +59,22 @@ When the user picks a primary or fallback language written in an Indic script (D
 ?renderer=mapbox@v2.15.0
 ```
 
+### `mapbox-token`
+
+Replace the built-in Mapbox access token for this origin. Read once in `index.html`'s head script, before any module loads, and never written back to the URL.
+
+The token committed in `index.html` is restricted to the `amche.in` URLs, so on any other origin - a fork's GitHub Pages deploy, a local production build, a preview - Mapbox answers every tile, style and geocoding request with HTTP 403 and no basemap renders. Pass your own token (any free Mapbox public token will do) to get a working map there.
+
+The value is saved to `localStorage` under `amche.mapboxToken` and reused on later loads of that origin, then stripped from the URL with `replaceState` so it cannot leak into a shared permalink. Pass the parameter empty to forget it and fall back to the built-in token. Also honoured by `/bus/` and `/sound/`, which bootstrap their own token.
+
+**Format:** `?mapbox-token=<public token>`
+
+**Examples:**
+```
+?mapbox-token=pk.eyJ1Ijoi...
+?mapbox-token=
+```
+
 ### `layers`
 
 Override visible layers from the atlas configuration.
