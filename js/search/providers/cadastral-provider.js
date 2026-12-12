@@ -3,7 +3,8 @@ import { queryCadastralPlots, parseCadastralQuery, isCadastralSearchEnabled } fr
 /**
  * Goa cadastral (village + survey no.) plot-search provider, backed by the
  * statewide parquet file. No debounce needed - lookups are local/fast once
- * the parquet is warm (see cadastral-search.js's lazyInit/prewarmCadastral).
+ * the parquet is warm (see cadastral-search.js's lazyInit). The first query
+ * from this provider is what loads it, if survey search has not already.
  */
 export function createCadastralProvider() {
     let pendingQuery = null
