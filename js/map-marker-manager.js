@@ -605,7 +605,17 @@ export class MapMarkerManager {
         docked.forEach(m => {
             m.marker.getElement().style.visibility = listed.includes(m) ? '' : 'hidden';
         });
-        const railLeft = document.querySelector('.mapboxgl-ctrl-top-right')?.getBoundingClientRect().left || canvas.right - 52;
+        // Scoped to this map's own container, not the document: the console's
+        // atlas browser mounts a second map (.mini-map, see atlas-sources.js),
+        // whose control containers carry the same classes and can sit earlier
+        // in the document. A document-wide query then returns that hidden
+        // 0x0 rail at left 0, which drives dockWidth to 0 and collapses the
+        // whole column onto the left edge. Also matches the MapLibre class,
+        // since under ?renderer=maplibre the mapbox one may be absent.
+        const rail = this._map.getContainer()
+            .querySelector('.mapboxgl-ctrl-top-right, .maplibregl-ctrl-top-right');
+        const railRect = rail?.getBoundingClientRect();
+        const railLeft = railRect?.left || canvas.right - 52;
         const dockWidth = Math.max(0, Math.min(mainRect.width, railLeft - canvas.left - 2 * MARKER_DOCK_GAP));
         const panelLeft = railLeft - MARKER_DOCK_GAP - dockWidth;
         this._dockGeometry = { panelLeft, width: dockWidth };
